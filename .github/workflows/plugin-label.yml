@@ -1,0 +1,30 @@
+# Labels an issue with its plugin, from the "Plugin" answer of the issue forms
+# (.github/ISSUE_TEMPLATE/bug.yml, feature.yml) — reporters cannot set labels
+# themselves. An edited answer moves the label. The issue body is read from the
+# environment, never interpolated into the script.
+name: Plugin label
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  issues: write
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Label the issue with its plugin
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          answer=$(printf '%s\n' "$BODY" | tr -d '\r' | awk '/^### Plugin[[:space:]]*$/ { f = 1; next } f && NF { print; exit }')
+          case "$answer" in
+            "Jikji Pro") label=jikji-pro ;;
+            "Jikji AI") label=jikji-ai ;;
+            "Jikji MCP") label=jikji-mcp ;;
+            *) echo "no plugin answer"; exit 0 ;;
+          esac
+          others=$(printf '%s\n' jikji-pro jikji-ai jikji-mcp | grep -vx "$label" | paste -sd, -)
+          gh issue edit "$NUMBER" -R "$REPO" --add-label "$label" --remove-label "$others"

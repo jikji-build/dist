@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Jikji (the free edition on WordPress.org)
+    url: https://wordpress.org/support/plugin/jikji/
+    about: Questions and problems with the free Jikji plugin go to its WordPress.org support forum.
+  - name: Documentation
+    url: https://jikji.build/guide
+    about: The Jikji guide.

@@ -1,0 +1,47 @@
+name: Bug report
+description: Something in Jikji Pro, Jikji AI or Jikji MCP does not work as it should.
+type: Bug
+body:
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: Plugin
+      description: The plugin the problem is in. The issue gets its label.
+      options:
+        - Jikji Pro
+        - Jikji AI
+        - Jikji MCP
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      placeholder: "0.2.0"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. …
+        2. …
+  - type: input
+    id: environment
+    attributes:
+      label: WordPress and PHP versions
+      placeholder: "WordPress 7.1, PHP 8.3"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Errors or logs
+      description: Browser console or PHP error log lines, if any. Remove anything private first.
+      render: text

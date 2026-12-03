@@ -1,0 +1,22 @@
+name: Feature request
+description: An idea or a missing feature for Jikji Pro, Jikji AI or Jikji MCP.
+type: Feature
+body:
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: Plugin
+      description: The plugin the request is for. The issue gets its label.
+      options:
+        - Jikji Pro
+        - Jikji AI
+        - Jikji MCP
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: What you would like
+      description: The feature, and the problem it solves for you.
+    validations:
+      required: true
